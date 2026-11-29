@@ -230,9 +230,9 @@ payload:
   #- DOMAIN-SUFFIX,lajiao2026.com
   #- DOMAIN-SUFFIX,fhv2026.com
   #- DOMAIN-SUFFIX,xbv2608.com
-  - DOMAIN-REGEX,lajiao[0-9]{4}\.com,Emby
-  - DOMAIN-REGEX,fhv[0-9]{4}\.com,Emby
-  - DOMAIN-REGEX,xbv[0-9]{4}\.com,Emby
+  - DOMAIN-REGEX,lajiao[0-9]{4}\.com
+  - DOMAIN-REGEX,fhv[0-9]{4}\.com
+  - DOMAIN-REGEX,xbv[0-9]{4}\.com
 
 #花千色
   #- DOMAIN-SUFFIX,dadi2026.com
