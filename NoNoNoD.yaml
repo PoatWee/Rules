@@ -118,9 +118,9 @@ payload:
   - IP-CIDR,142.248.99.0/24,no-resolve
   - IP-CIDR,37.77.80.100/32,no-resolve
 #牛牛资源
-  - DOMAIN-SUFFIX,,gghijk.com
+  - DOMAIN-SUFFIX,gghijk.com
 #无尽资源
-  - DOMAIN-SUFFIX,,wsyzyts.vip 
+  - DOMAIN-SUFFIX,wsyzyts.vip 
 #爱蛋资源
   - DOMAIN-REGEX,cdn[0-9]+\.yzzy-online
   - DOMAIN-REGEX,cdn[0-9]+\.yzzy-play
