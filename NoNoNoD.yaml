@@ -50,7 +50,8 @@ payload:
   - DOMAIN-REGEX,cdn\.yzzy\d+-play
   - DOMAIN-REGEX,svip\.high\d+-playback
   - DOMAIN-REGEX,player\.yzzyvip-\d+
-  - DOMAIN-REGEX,p\.bvvvvvvv\d+f
+ # - DOMAIN-REGEX,p\.bvvvvvvv\d+f
+ - DOMAIN-REGEX,p\.bv+\d+f
 #金牌影院
   - DOMAIN-SUFFIX,kqgfbs.com
   - DOMAIN-SUFFIX,blbtgg.com 
