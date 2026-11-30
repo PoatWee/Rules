@@ -185,6 +185,8 @@ payload:
   - DOMAIN,api.guangsuapi.com
 #tv天涯资源
   - DOMAIN-REGEX,tyyszywvod[0-9]+\.com
+  - DOMAIN-REGEX,tyyswimg[0-9]+\.com
+  - DOMAIN-SUFFIX,tyyszy.com
 #tv百度云资源
   - DOMAIN-REGEX,bdzybf[0-9]+\.com
 #金鹰点播
