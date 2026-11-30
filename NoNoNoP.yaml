@@ -38,6 +38,8 @@ payload:
   - DOMAIN-REGEX,ymkizv[0-9]+\.work
 #荔枝  
   - DOMAIN-SUFFIX,iwanna.tv
+#爱看机器人  
+  - DOMAIN-REGEX,cdn[0-9]+\.vip-vip-yzzy  
 
 #各类PY 
 #X红颜
