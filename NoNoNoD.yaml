@@ -11,7 +11,7 @@ payload:
   - DOMAIN,emby.9ll.kdns.fr
 #周三晚emby
   #- DOMAIN,oss.thxnk.cc
-  DOMAIN-SUFFIX,thxnk.cc
+  - DOMAIN-SUFFIX,thxnk.cc
 #略略略emby
   - DOMAIN-SUFFIX,5671234.xyz
   #予初emby
@@ -41,7 +41,7 @@ payload:
 #蘑菇视频
   - DOMAIN-SUFFIX,dytt-network.com
   - DOMAIN-KEYWORD,cdn.vvvip-play
-  - IP-CIDR,142.248.98.19/32,no-resolve
+  #- IP-CIDR,142.248.98.19/32,no-resolve
 #蘑菇视频、小影app韩小圈、量子资源  
   - DOMAIN-KEYWORD,v.lzcdn
   - DOMAIN-KEYWORD,v.cdnlz
@@ -101,7 +101,7 @@ payload:
   - DOMAIN-REGEX,bfeng[0-9]+\.com
   - DOMAIN-REGEX,baofeng[0-9]+\.com
 #外博影视
-  - IP-CIDR,142.248.98.89/32,no-resolve
+  #- IP-CIDR,142.248.98.89/32,no-resolve
   
 #以下为小果视频app分流
 #青空次元
@@ -126,7 +126,9 @@ payload:
   - DOMAIN-REGEX,^cdn-[^.]+\.streamfastpro\.com$
 #FreeTV
 #红牛资源
-  - IP-CIDR,142.248.98.0/23,no-resolve
+  - IP-CIDR,142.248.96.0/22,no-resolve
+  - IP-CIDR,64.112.77.0/24,no-resolve
+  - IP-CIDR,208.69.102.0/24,no-resolve
 #360资源
   - DOMAIN-SUFFIX,maowushi.com
 #猫眼资源
@@ -142,7 +144,7 @@ payload:
   - DOMAIN,vv.jisuzyv.com
   - IP-CIDR,216.180.233.204/32,no-resolve
   - IP-CIDR,216.180.238.68/32,no-resolve
-  - IP-CIDR,142.248.99.0/24,no-resolve
+  #- IP-CIDR,142.248.99.0/24,no-resolve
   - IP-CIDR,37.77.80.100/32,no-resolve
 #牛牛资源
   - DOMAIN-SUFFIX,gghijk.com
@@ -155,7 +157,7 @@ payload:
   - DOMAIN-KEYWORD,cdn.ryplay
   - DOMAIN-KEYWORD,vip.ryplay
 #TV-无尽资源
-  - DOMAIN-SUFFIX,wsyzyts.vip
+  #- DOMAIN-SUFFIX,wsyzyts.vip
 #魔都资源
   - DOMAIN-REGEX,modujx[0-9]+\.com
 #奥斯卡
@@ -238,7 +240,7 @@ payload:
 #jkun资源鸡坤视频
   - DOMAIN-SUFFIX,sryndbsfvd.com
 #九合一 二区、三区
-  - IP-CIDR,142.248.96.190/32,no-resolve
+  #- IP-CIDR,142.248.96.190/32,no-resolve
   - DOMAIN-SUFFIX,cdn-xj.cc  
 #神秘资源  
   - DOMAIN-SUFFIX,38.je
