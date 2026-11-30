@@ -54,6 +54,7 @@ payload:
 #蘑菇视频、蝴蝶韩国巴士、TV-神马云、爱蛋资源 
   #- DOMAIN-REGEX,cdn\.yzzy\d+-play
   - DOMAIN-KEYWORD,cdn.yzzy
+  - DOMAIN-KEYWORD,vip.yzzy
   #- DOMAIN-REGEX,svip\.high\d+-playback
   - DOMAIN-KEYWORD,vip.high
   #- DOMAIN-REGEX,player\.yzzyvip-\d+
@@ -124,6 +125,11 @@ payload:
   - DOMAIN-SUFFIX,qnlycc.cn
 #韩流AV
   - DOMAIN-REGEX,^cdn-[^.]+\.streamfastpro\.com$
+#爱看机器人
+  - DOMAIN-SUFFIX,vipzyk-video.com
+  - DOMAIN-SUFFIX,hdzyk-cdn.com
+  - DOMAIN-KEYWORD,cdn.vvvip-play
+  
 #FreeTV
 #红牛资源
   - IP-CIDR,142.248.96.0/22,no-resolve
