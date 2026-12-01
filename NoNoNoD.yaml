@@ -14,15 +14,21 @@ payload:
   - DOMAIN-SUFFIX,thxnk.cc
 #略略略emby
   - DOMAIN-SUFFIX,5671234.xyz
-  #予初emby
-  - DOMAIN-SUFFIX,yusen.cyou
-  - DOMAIN-SUFFIX,yusen6.ccwu.cc
-  - DOMAIN-SUFFIX,yusen.us.ci
-  - DOMAIN-SUFFIX,yusen.cc.cd
-  #ETF公益emby
+#予初emby
+  #- DOMAIN-SUFFIX,yusen.cyou
+  #- DOMAIN-SUFFIX,yusen6.ccwu.cc
+  #- DOMAIN-SUFFIX,yusen.us.ci
+  #- DOMAIN-SUFFIX,yusen.cc.cd
+#ETF公益emby
   - DOMAIN,goemby.entertang.work
   - DOMAIN,goemby.etflix.lol
   - DOMAIN,embygogo.entertang.work
+#Paul公益emby
+  - DOMAIN,alisttest.imetyou.top
+#Nya Media公益emby
+  - DOMAIN,emby.bangumi.ca
+#略略略emby
+  - DOMAIN-SUFFIX,cloudflarestorage.com 
 
 #jable.tv  
 #  - DOMAIN-KEYWORD,mushroomtrack
@@ -71,8 +77,6 @@ payload:
   #- DOMAIN-REGEX,p\.bvvvvvvv\d+f
   #- DOMAIN-REGEX,p\.bv+\d+f
   - DOMAIN-REGEX,p\.bv+[0-9]+f
-
-
 #金牌影院
   - DOMAIN-SUFFIX,kqgfbs.com
   - DOMAIN-SUFFIX,blbtgg.com 
@@ -90,9 +94,7 @@ payload:
   - DOMAIN-KEYWORD,vip.ffzy-bofang
   - DOMAIN-KEYWORD,vod.ffzy-bofang
   - DOMAIN-KEYWORD,super.ffzy-bofang
-  
-  
-#暴风影视、蝴蝶韩国巴士 
+ #暴风影视、蝴蝶韩国巴士 
   - DOMAIN-KEYWORD,c1.rrcdnbf
   - DOMAIN-KEYWORD,c1.ddbbffcdn
   #- DOMAIN-REGEX,bfp[0-9]{6}\.com
@@ -101,9 +103,25 @@ payload:
   - DOMAIN-REGEX,bfp[0-9]+\.com
   - DOMAIN-REGEX,bfeng[0-9]+\.com
   - DOMAIN-REGEX,baofeng[0-9]+\.com
-  - DOMAIN-SUFFIX,bfllvip.com
+  #- DOMAIN-SUFFIX,bfllvip.com #XPTV有本条规则
 #外博影视
   #- IP-CIDR,142.248.98.89/32,no-resolve
+#糖心Vlog
+  - DOMAIN-SUFFIX,5gcdn.xyz
+#SweetPorno
+  - DOMAIN-SUFFIX,toporsweet.link
+#Tube8
+  - DOMAIN-REGEX,t[0-9]+cdn\.com$
+# 51瑟瑟短剧
+- DOMAIN,98cdn.vip
+- DOMAIN,iuewgnbvk.com
+- DOMAIN,vostrely.com
+- IP-CIDR,23.226.65.0/24,no-resolve
+- IP-CIDR,23.226.79.0/24,no-resolve
+- IP-CIDR,64.112.78.0/24,no-resolve
+- IP-CIDR,64.112.76.0/24,no-resolve
+- IP-CIDR,209.142.69.0/24,no-resolve
+- IP-CIDR,45.204.71.0/24,no-resolve
   
 #以下为小果视频app分流
 #青空次元
@@ -168,7 +186,7 @@ payload:
 #魔都资源
   - DOMAIN-REGEX,modujx[0-9]+\.com
 #奥斯卡
-  - DOMAIN-SUFFIX,aosikazy.com
+  #- DOMAIN-SUFFIX,aosikazy.com  #XPTV有本条规则
   - DOMAIN-SUFFIX,pxyfwsxwsx.com
   - DOMAIN-SUFFIX,sghiwygwns.com
   - DOMAIN-SUFFIX,xnstuwhdws.com
@@ -181,7 +199,7 @@ payload:
 #av奶儿香资源
   - DOMAIN-SUFFIX,balecao.com
 #tv光速资源
-  - DOMAIN-SUFFIX,gszyi.com
+  #- DOMAIN-SUFFIX,gszyi.com   #ChinaMax有本条规则
   - DOMAIN-SUFFIX,gsuus.com
   - DOMAIN,api.guangsuapi.com
 #tv天涯资源
@@ -191,7 +209,7 @@ payload:
 #tv百度云资源
   - DOMAIN-REGEX,bdzybf[0-9]+\.com
 #金鹰点播
-  - DOMAIN-SUFFIX,baisiweiting.com 
+  #- DOMAIN-SUFFIX,baisiweiting.com  #ChinaMax有本条规则
 #金鹰点播
   - DOMAIN-SUFFIX,qqqrst.com 
   
@@ -261,7 +279,7 @@ payload:
   #- DOMAIN-SUFFIX,vcjudch73.com
   #- DOMAIN-REGEX,vcjudch[0-9]{2}\.com
   - DOMAIN-REGEX,vcjudch[0-9]+\.com
-  - DOMAIN-SUFFIX,surrit.com
+  #- DOMAIN-SUFFIX,surrit.com   #XPTV有本条规则
 #成人B站 
   - DOMAIN-SUFFIX,fqts5.top
 #暗夜蜜桃 
