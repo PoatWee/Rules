@@ -39,7 +39,16 @@ payload:
 #荔枝  
   - DOMAIN-SUFFIX,iwanna.tv
 #爱看机器人  
-  - DOMAIN-REGEX,cdn[0-9]+\.vip-vip-yzzy  
+  - DOMAIN-REGEX,cdn[0-9]+\.vip-vip-yzzy
+#JavHDZ 
+  - DOMAIN-SUFFIX,javhdz.today
+  - DOMAIN-SUFFIX,savedvids.com
+  - DOMAIN-REGEX,s[0-9]+-s[0-9]+\.s[0-9]+q[0-9]+
+  - DOMAIN-REGEX,s[0-9]+-[0-9]+yyg\.s[0-9]+q[0-9]+
+  - DOMAIN-REGEX,s[0-9]+-s[0-9]+\.[0-9]+bf[0-9]+
+#JavHDZ 
+  - DOMAIN-SUFFIX,trafficdeposit.com  
+  
 
 #各类PY 
 #X红颜
@@ -105,7 +114,7 @@ payload:
   #- DOMAIN-REGEX,xbv[0-9]{4}\.com
   #- DOMAIN-REGEX,xbv[0-9]+\.com
 #抖音吃瓜、黑料帝、高考模拟、浮生
-  - DOMAIN-SUFFIX,cloudfront.net
+  #- DOMAIN-SUFFIX,cloudfront.net
 #狂飙短剧
   - DOMAIN-SUFFIX,shorttv.online
 #短视频tiktok
