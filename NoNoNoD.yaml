@@ -29,6 +29,9 @@ payload:
   - DOMAIN,emby.bangumi.ca
 #略略略emby
   - DOMAIN-SUFFIX,cloudflarestorage.com 
+  #MyGoemby
+  - DOMAIN,mygo.agagag.eu.org
+  - DOMAIN,mygo2.agagag.eu.org
 
 #jable.tv  
 #  - DOMAIN-KEYWORD,mushroomtrack
