@@ -122,6 +122,14 @@ payload:
 - IP-CIDR,64.112.76.0/24,no-resolve
 - IP-CIDR,209.142.69.0/24,no-resolve
 - IP-CIDR,45.204.71.0/24,no-resolve
+#sebo 色播
+  - DOMAIN-SUFFIX,zztcaigou.com
+  - DOMAIN-SUFFIX,jinkangyl.com
+  - DOMAIN-SUFFIX,cwhhome.com
+  - DOMAIN-SUFFIX,htadim.com
+  - DOMAIN-KEYWORD,xbo.xn--
+  - DOMAIN-REGEX,z[0-9]+m[0-9]+n\.com
+  - DOMAIN-REGEX,korey[0-9]+sh[0-9]+\.com
   
 #以下为小果视频app分流
 #青空次元
