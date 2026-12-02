@@ -126,7 +126,7 @@ payload:
 #韩国Pandalive直播
   - DOMAIN-SUFFIX,515355.xyz
 #色播
-  - DOMAIN-SUFFIX,zztcaigou.com
+  #- DOMAIN-SUFFIX,zztcaigou.com
 #777午夜影院
   - DOMAIN-SUFFIX,erlgnf.com
   - DOMAIN-SUFFIX,gmttj.com
