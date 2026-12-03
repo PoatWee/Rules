@@ -45,6 +45,9 @@ payload:
   - DOMAIN-REGEX,vcdenet[0-9]+\.top
   - DOMAIN-SUFFIX,vcmathe.com
   - DOMAIN-SUFFIX,vckeepw.top
+#Supjav
+  - DOMAIN-SUFFIX,marsexplorationteam.space
+  - DOMAIN-SUFFIX,podcastguestfinder.sbs
 
 #开源轻页内视频源
 #蘑菇视频
