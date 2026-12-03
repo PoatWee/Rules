@@ -12,7 +12,14 @@ payload:
   - DOMAIN-SUFFIX,mrstcdn.store
   #- DOMAIN,emby.9ll.kdns.fr   
   #MyGo Emby
-  - DOMAIN-SUFFIX,agagag.eu.org
+  - DOMAIN,mygo3.agagag.eu.org
+
+#Supjav
+  - DOMAIN-SUFFIX,acek-cdn.com
+  - DOMAIN-SUFFIX,dramiyos-cdn.com
+  - DOMAIN-SUFFIX,tiktokcdn.com
+  - DOMAIN-REGEX,[0-9]+etave[0-9]+jhrq\.shop
+
   
 #以下为小果视频app
 #帝果
