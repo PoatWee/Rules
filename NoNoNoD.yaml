@@ -34,9 +34,9 @@ payload:
   - DOMAIN,mygo2.agagag.eu.org
 
 #jable.tv  
-#  - DOMAIN-KEYWORD,mushroomtrack
+  #- DOMAIN-KEYWORD,mushroomtrack
   - DOMAIN-SUFFIX,mushroomtrack.com
-#  - DOMAIN-KEYWORD,alonestreaming
+  #- DOMAIN-KEYWORD,alonestreaming
   - DOMAIN-SUFFIX,alonestreaming.com
 #jable01.net、蝴蝶全量、missav  
   - DOMAIN-SUFFIX,vcjuligi.com
@@ -118,7 +118,7 @@ payload:
   - DOMAIN-SUFFIX,toporsweet.link
 #Tube8
   - DOMAIN-REGEX,t[0-9]+cdn\.com$
-# 51瑟瑟短剧
+#51瑟瑟短剧
   - DOMAIN,98cdn.vip
   - DOMAIN,iuewgnbvk.com
   - DOMAIN,vostrely.com
