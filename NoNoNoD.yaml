@@ -229,9 +229,9 @@ payload:
  #西瓜视频
   - DOMAIN-SUFFIX,dibgrt.com
   - DOMAIN,caiji.xgzyapi.com
-   #爱果视频
+  #爱果视频
   - DOMAIN-SUFFIX,aigo.me
-   #黄哥果视频
+ #黄哥果视频
   - DOMAIN-SUFFIX,elcvgx.com
 
 #各类PY 
