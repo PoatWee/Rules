@@ -29,7 +29,7 @@ payload:
   - DOMAIN,emby.bangumi.ca
 #略略略emby
   - DOMAIN-SUFFIX,cloudflarestorage.com 
-  #MyGoemby
+#MyGoemby
   - DOMAIN,mygo.agagag.eu.org
   - DOMAIN,mygo2.agagag.eu.org
 
@@ -100,7 +100,7 @@ payload:
   - DOMAIN-KEYWORD,vip.ffzy-bofang
   - DOMAIN-KEYWORD,vod.ffzy-bofang
   - DOMAIN-KEYWORD,super.ffzy-bofang
- #暴风影视、蝴蝶韩国巴士 
+#暴风影视、蝴蝶韩国巴士 
   - DOMAIN-KEYWORD,c1.rrcdnbf
   - DOMAIN-KEYWORD,c1.ddbbffcdn
   #- DOMAIN-REGEX,bfp[0-9]{6}\.com
@@ -119,15 +119,15 @@ payload:
 #Tube8
   - DOMAIN-REGEX,t[0-9]+cdn\.com$
 # 51瑟瑟短剧
-- DOMAIN,98cdn.vip
-- DOMAIN,iuewgnbvk.com
-- DOMAIN,vostrely.com
-- IP-CIDR,23.226.65.0/24,no-resolve
-- IP-CIDR,23.226.79.0/24,no-resolve
-- IP-CIDR,64.112.78.0/24,no-resolve
-- IP-CIDR,64.112.76.0/24,no-resolve
-- IP-CIDR,209.142.69.0/24,no-resolve
-- IP-CIDR,45.204.71.0/24,no-resolve
+  - DOMAIN,98cdn.vip
+  - DOMAIN,iuewgnbvk.com
+  - DOMAIN,vostrely.com
+  - IP-CIDR,23.226.65.0/24,no-resolve
+  - IP-CIDR,23.226.79.0/24,no-resolve
+  - IP-CIDR,64.112.78.0/24,no-resolve
+  - IP-CIDR,64.112.76.0/24,no-resolve
+  - IP-CIDR,209.142.69.0/24,no-resolve
+  - IP-CIDR,45.204.71.0/24,no-resolve
 #sebo 色播
   - DOMAIN-SUFFIX,zztcaigou.com
   - DOMAIN-SUFFIX,jinkangyl.com
