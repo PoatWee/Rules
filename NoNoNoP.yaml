@@ -58,9 +58,11 @@ payload:
   - DOMAIN-REGEX,s[0-9]+-s[0-9]+\.[0-9]+bf[0-9]+
 #JavHDZ 
   - DOMAIN-SUFFIX,trafficdeposit.com  
-#GuruPron
+#GuruPron、1Pron
   - DOMAIN-REGEX,d[0-9]+\.fpvcdn\.com
   - DOMAIN-REGEX,ip[0-9]+\.ahcdn\.com
+#Pronhub
+  - DOMAIN-REGEX,[a-z]{2}-h\.phncdn\.com
 
 #各类PY 
 #X红颜
