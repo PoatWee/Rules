@@ -3,17 +3,17 @@
 # REPO: 
 # UPDATED: 2026-11-14 
 payload:
-#茶百道
+#茶百道 Emby
   - DOMAIN-SUFFIX,chapanda.site
   - DOMAIN-SUFFIX,teawaya.com
-#OKEmby  
+#OK Emby  
   - DOMAIN-SUFFIX,okemby.org
-#合欢片库  
+#合欢片库 Emby 
   - DOMAIN-SUFFIX,mrstcdn.store
   #- DOMAIN,emby.9ll.kdns.fr   
 #MyGo Emby
   - DOMAIN,mygo3.agagag.eu.org
-#合欢片库  
+#二刺螈 Emby 
   - DOMAIN,ct.cdn.bgp.yt  
 
 
