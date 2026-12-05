@@ -63,6 +63,8 @@ payload:
   - DOMAIN-REGEX,ip[0-9]+\.ahcdn\.com
 #Pronhub
   - DOMAIN-REGEX,[a-z]{2}-h\.phncdn\.com
+#WatchPron
+  - DOMAIN-REGEX,srv[0-9]+\.zload\.cc
 
 #各类PY 
 #X红颜
