@@ -32,6 +32,12 @@ payload:
 #MyGoemby
   - DOMAIN,mygo.agagag.eu.org
   - DOMAIN,mygo2.agagag.eu.org
+#黑色星期五
+  - DOMAIN-SUFFIX,ibukifuko.tech
+
+#微信光影群李贝贝分享飞牛
+  - DOMAIN,vid.dbokutv.com
+  - DOMAIN,vd.wmvbo.com
 
 #jable.tv  
   #- DOMAIN-KEYWORD,mushroomtrack
