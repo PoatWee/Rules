@@ -201,6 +201,8 @@ payload:
 #TV-如意资源
   - DOMAIN-KEYWORD,cdn.ryplay
   - DOMAIN-KEYWORD,vip.ryplay
+  - DOMAIN-KEYWORD,cdn.ryiplay
+  - DOMAIN-KEYWORD,vip.ryiplay
 #TV-无尽资源
   #- DOMAIN-SUFFIX,wsyzyts.vip
 #魔都资源
