@@ -5,7 +5,7 @@
 payload:
 #茶百道 Emby
   - DOMAIN-SUFFIX,chapanda.site
-  - DOMAIN-SUFFIX,teawaya.com
+  - DOMAIN-SUFFIX,chapanda.sbs
 #OK Emby  
   - DOMAIN-SUFFIX,okemby.org
 #合欢片库 Emby 
