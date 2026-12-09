@@ -244,6 +244,14 @@ payload:
 #黄果视频
   - DOMAIN-SUFFIX,elcvgx.com
   - DOMAIN-SUFFIX,adjykj.com
+#抖阴
+  - DOMAIN-SUFFIX,jdyxch.site
+#5lxtv
+  - DOMAIN-REGEX,n[0-9]+\.avtube\.xyz
+#redtube
+  - DOMAIN-REGEX,[a-z]v-h-ph\.rdtcdn\.com
+#7mmTV
+  - DOMAIN-SUFFIX,streamsuperpro.com  
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
