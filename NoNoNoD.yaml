@@ -251,7 +251,24 @@ payload:
 #redtube
   - DOMAIN-REGEX,[a-z]v-h-ph\.rdtcdn\.com
 #7mmTV
-  - DOMAIN-SUFFIX,streamsuperpro.com  
+  - DOMAIN-SUFFIX,streamsuperpro.com
+#57吃瓜
+  - DOMAIN,s.chigua.media
+#hanime1
+  - DOMAIN-SUFFIX,hanime1.me
+  - DOMAIN,vdownload.hembed.com
+#黄豆
+  - DOMAIN-REGEX,^d[a-z0-9]{13}\.cloudfront\.net$
+#xvideo 
+  - DOMAIN-REGEX,^hls-[a-z0-9]{5}\.xvideos-cdn\.com$
+#one一个
+  - DOMAIN-SUFFIX,mfpt8g.com
+#糯米短剧
+  - DOMAIN-SUFFIX,cg22d.com
+#荔枝短剧 
+  - DOMAIN,videos.xncfcdnserver.com
+#喵咪
+  - DOMAIN-REGEX,^cf-worker-r[0-9]+\.mtzionhub\.com$ 
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
