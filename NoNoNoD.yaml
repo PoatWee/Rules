@@ -268,7 +268,11 @@ payload:
 #荔枝短剧 
   - DOMAIN,videos.xncfcdnserver.com
 #喵咪
-  - DOMAIN-REGEX,^cf-worker-r[0-9]+\.mtzionhub\.com$ 
+  - DOMAIN-REGEX,^cf-worker-r[0-9]+\.mtzionhub\.com$
+#好色tv
+  - DOMAIN,cdn.hdcdn.store
+#绿果短剧
+  - DOMAIN,cdn.lvguodj.com   
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
