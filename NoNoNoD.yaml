@@ -169,7 +169,7 @@ payload:
 #爱看机器人
   - DOMAIN-SUFFIX,vipzyk-video.com
   - DOMAIN-SUFFIX,hdzyk-cdn.com
-  - DOMAIN-KEYWORD,cdn.vvvip-play
+  #- DOMAIN-KEYWORD,cdn.vvvip-play
   
 #FreeTV
 #红牛资源
@@ -272,7 +272,9 @@ payload:
 #好色tv
   - DOMAIN,cdn.hdcdn.store
 #绿果短剧
-  - DOMAIN,cdn.lvguodj.com   
+  - DOMAIN,cdn.lvguodj.com
+#擦边搬运网
+  - DOMAIN-REGEX,m[0-9]+\.cbduanju\.app  
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
