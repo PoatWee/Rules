@@ -5,27 +5,34 @@
 # DOMAIN-SUFFIX: 
 # TOTAL: 
 payload:
-  - DOMAIN-SUFFIX,huawei.com
-  - DOMAIN-SUFFIX,huawei.com.cn
-  - DOMAIN-SUFFIX,huaweicloud.com 
-  - DOMAIN-SUFFIX,huaweicloud.com.cn
-  - DOMAIN-SUFFIX,dbankcloud.cn
-  - DOMAIN-SUFFIX,dbankcloud.com
-  - DOMAIN-SUFFIX,harmonyos.com
-  - DOMAIN-SUFFIX,harmonyos.com.cn
-  - DOMAIN-SUFFIX,hongmengai.cn
-  - DOMAIN-SUFFIX,vmall.com
-  - DOMAIN-SUFFIX,hicar.com
-  - DOMAIN-SUFFIX,hi.com
-  - DOMAIN-SUFFIX,hicloud.com
-  - DOMAIN-SUFFIX,huawei-consumer.com
-  - DOMAIN-SUFFIX,hms-core.com
-  - DOMAIN-SUFFIX,hmscore.com 
-  - DOMAIN-SUFFIX,hwcloudtest.cn
-  - DOMAIN-SUFFIX,petalmail.com
-  - DOMAIN-SUFFIX,huaweivideo.com
-  - DOMAIN-SUFFIX,huaweimusic.com
-  - DOMAIN-SUFFIX,huawei-consumer.com
-  - DOMAIN-SUFFIX,appgallery.com
-  - DOMAIN-SUFFIX,appgallery.cloud
+ # - DOMAIN-SUFFIX,huawei.com
+ # - DOMAIN-SUFFIX,huawei.com.cn
+ # - DOMAIN-SUFFIX,huaweicloud.com 
+ # - DOMAIN-SUFFIX,huaweicloud.com.cn
+ # - DOMAIN-SUFFIX,dbankcloud.cn
+ # - DOMAIN-SUFFIX,dbankcloud.com
+ # - DOMAIN-SUFFIX,harmonyos.com
+ # - DOMAIN-SUFFIX,harmonyos.com.cn
+ # - DOMAIN-SUFFIX,hongmengai.cn
+ # - DOMAIN-SUFFIX,vmall.com
+ # - DOMAIN-SUFFIX,hicar.com
+ # - DOMAIN-SUFFIX,hi.com
+ # - DOMAIN-SUFFIX,hicloud.com
+ # - DOMAIN-SUFFIX,huawei-consumer.com
+ # - DOMAIN-SUFFIX,hms-core.com
+ # - DOMAIN-SUFFIX,hmscore.com 
+ # - DOMAIN-SUFFIX,hwcloudtest.cn
+ # - DOMAIN-SUFFIX,petalmail.com
+ # - DOMAIN-SUFFIX,huaweivideo.com
+ # - DOMAIN-SUFFIX,huaweimusic.com
+ # - DOMAIN-SUFFIX,huawei-consumer.com
+ # - DOMAIN-SUFFIX,appgallery.com
+ # - DOMAIN-SUFFIX,appgallery.cloud
+ - DOMAIN-SUFFIX,hispace.dbankcloud.com
+ - DOMAIN-SUFFIX,dbankcdn.com
+ - DOMAIN-SUFFIX,dbankcdn.cn
+ - DOMAIN-SUFFIX,emui.dbankcloud.cn
+ - DOMAIN,configserver-drcn.platform.dbankcloud.cn
+ - DOMAIN,terms-drcn.platform.dbankcloud.cn
+ - DOMAIN,metrics1-drcn.dt.dbankcloud.cn
   
