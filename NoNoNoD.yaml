@@ -274,7 +274,9 @@ payload:
 #绿果短剧
   - DOMAIN,cdn.lvguodj.com
 #擦边搬运网
-  - DOMAIN-REGEX,m[0-9]+\.cbduanju\.app  
+  - DOMAIN-REGEX,m[0-9]+\.cbduanju\.app
+#kanav
+  - DOMAIN-REGEX,cdn[0-9]+\.11yun\.space  
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
@@ -344,6 +346,8 @@ payload:
   - DOMAIN-SUFFIX,surrit.com
 #成人B站 
   - DOMAIN-SUFFIX,fqts5.top
+  - DOMAIN-SUFFIX,fqaicdn.vip
+  - DOMAIN-SUFFIX,fqaim3u8.vip
 #暗夜蜜桃 
   - DOMAIN-SUFFIX,mitaoline.com
 #淫花宫
