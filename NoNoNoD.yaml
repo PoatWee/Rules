@@ -285,8 +285,6 @@ payload:
   - DOMAIN-REGEX,[0-9]+g\.18j[0-9]+\.com
 #ds短剧
   - DOMAIN-SUFFIX,dreamshorts.ai
-#91porn
-  - DOMAIN-REGEX,la\.btc[0-9]+\.com
 #禁漫天堂（视频）
   - DOMAIN-SUFFIX,imkrq.com  
 
