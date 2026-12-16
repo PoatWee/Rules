@@ -142,6 +142,7 @@ payload:
   - DOMAIN-SUFFIX,xmorex.com
 #91porn   
   - DOMAIN-REGEX,rsc\.cdn[0-9]+\.org
+  - DOMAIN-REGEX,la\.btc[0-9]+\.com
 #AV01
   - DOMAIN-SUFFIX,streamcdn.net
 #心动传媒
