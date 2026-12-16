@@ -276,7 +276,19 @@ payload:
 #擦边搬运网
   - DOMAIN-REGEX,m[0-9]+\.cbduanju\.app
 #kanav
-  - DOMAIN-REGEX,cdn[0-9]+\.11yun\.space  
+  - DOMAIN-REGEX,cdn[0-9]+\.11yun\.space
+#xmorex 
+  - DOMAIN-REGEX,v[0-9]+\.xsz[0-9]+-cdn\.com
+  - DOMAIN-REGEX,v[0-9]+\.xszcdn[0-9]+\.com
+#18jtv
+  - DOMAIN-REGEX,[0-9]+video\.namehaha\.com
+  - DOMAIN-REGEX,[0-9]+g\.18j[0-9]+\.com
+#ds短剧
+  - DOMAIN-SUFFIX,dreamshorts.ai
+#91porn
+  - DOMAIN-REGEX,la\.btc[0-9]+\.com
+#禁漫天堂（视频）
+  - DOMAIN-SUFFIX,imkrq.com  
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
