@@ -14,7 +14,9 @@ payload:
 #MyGo Emby
   - DOMAIN,mygo3.agagag.eu.org
 #二刺螈 Emby 
-  - DOMAIN,ct.cdn.bgp.yt  
+  - DOMAIN,ct.cdn.bgp.yt
+#黑色星期五
+  - DOMAIN-SUFFIX,ibukifuko.tech  
 
 
 #Supjav
