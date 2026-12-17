@@ -286,7 +286,11 @@ payload:
 #ds短剧
   - DOMAIN-SUFFIX,dreamshorts.ai
 #禁漫天堂（视频）
-  - DOMAIN-SUFFIX,imkrq.com  
+  - DOMAIN-SUFFIX,imkrq.com
+#chaturebate
+  - DOMAIN-REGEX,edge[0-9]+-lax\.live\.mmcdn\.com
+#妻社
+  - DOMAIN-REGEX,imgtp[0-9]+\.qsimg\.lol
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
