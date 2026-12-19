@@ -1,0 +1,401 @@
+# Huawei Extended - Mihomo classical rule provider
+# Final audit pass (2026-12-19):
+# - Added huaweidevice.com to the low-confidence Extended watchlist (demoted from Core); do not treat the name alone as proof of Huawei ownership.
+# - Cross-checked the 2026-12-18 MetaCubeX meta-rules-dat Huawei geosite snapshot (347-line classical list); community classification is a discovery lead, not proof of domain ownership.
+# - Removed hi.com and hicar.com: registration/DNS evidence points to unrelated third parties.
+# - Removed huaweimusic.com and huaweivideo.com: available registration/site evidence does not support Huawei ownership; huaweivideo.com is a separate recently registered site with security warnings.
+# - Retained hms-core.com, hmscore.com, huawei-consumer.com, pmallstore.com and vmall-hw.com in Extended pending independent ownership/service verification.
+# - Added Petal Search/Mail/Maps regional domains and DBank regional domains listed in the HarmonyOS 6.0 security-domain inventory; treat that inventory as corroborating coverage, not a domain-registration record.
+# - Added gopetal.com and agconnect.link as Huawei Petal Search/AppGallery Connect service domains.
+# - Rechecked rule syntax, duplicate roots, cross-file duplicates and suffix-parent redundancy.
+# Expanded source audit (2026-12-19; additions are not assumed independent):
+# Audited Git blob snapshots:
+# - ACL4SSR HuaWei.yaml: 9b37bea3e3cbec2a9f48629225a77e874cf06101
+# - Repcz Huawei README: f23c9909c9327ba49b3d72e605455ad3a05cfa42
+# - KeleeOne Huawei.lsr: fc66ae47eedb1b253510468bf573d8ecf1e7e55c
+# - Ayanamikizuna Huawei_OCD.txt: d346695c5f618b88da0e9ffd0b2bc8dabe327134
+# - HaGeZi native.huawei.txt: a7383369f123aaefbed5bff1604d28b891c7ef11
+# - makusujp Huawei-AGH.txt: 5c2fb7e1936bdf95ce52b05942e498c1e6824f13
+# - deep-bhatt huawei-block-host.txt: f7cbe968fc7a6aab7ff7e60bb4afd790d862b0a3
+# - ACL4SSR/ACL4SSR Clash/Providers/Ruleset/HuaWei.yaml (10 roots; overlaps existing set)
+# - Repcz/EgernRules Rules/Huawei/README.md (states upstream inputs ACL4SSR + LM-Firefly; derivative, not independent)
+# - mihoyo-typ/KeleeOne Rule/Huawei.lsr (160 roots; compared; no confirmed new root after normalization)
+# - Ayanamikizuna/L1l1th rule/Huawei/Huawei_OCD.txt (160 roots; derivative/overlapping list)
+# - v2fly/domain-list-community data/huawei, data/huawei-dev, data/huaweicloud (audited; overlaps prior geosite-derived inputs)
+# - HaGeZi dns-blocklists adblock/native.huawei.txt and wildcard/native.huawei.txt (147 tracker endpoints; mostly covered by existing parent suffixes)
+# - makusujp/DNSList_Blocking Huawei-AGH.txt (2022 legacy endpoints; audited for uncovered candidates)
+# - deep-bhatt/huawei-block-list huawei-block-host.txt (legacy endpoints; audited)
+# Second-pass optimization (2026-12-19):
+# - Regional endpoints beneath myhuaweicloud.com are represented by the parent suffix and are not repeated; separate roots such as myhuaweicloud.cn and hyphenated service domains remain distinct.
+# - Lower-confidence/legacy ecosystem candidates are kept here, not in the Fake-IP real-IP Core.
+# Exclusions after review:
+# - hihonor.com / hihonorcloud.com / hihonorcdn.com: Honor is a separately operated brand after divestment; not treated as Huawei-owned.
+# - hinative.com: unrelated Lang-8 language-learning service; false positive in one legacy list.
+# - edgekey.net, useinsider.com, web.app, avcdn.net, acvdn.net and 50union.com endpoints: third-party infrastructure/services, not Huawei-owned roots.
+# - HaGeZi tracker endpoints under dbankcloud/hicloud/dbankedge/huawei/huaweicloud are already matched by parent suffix rules; no need to duplicate each host.
+# - huaweihigame.com: retained only in Extended as a legacy-list candidate; GameCenter is a Huawei service, but this exact domain ownership/use remains unconfirmed.
+# - androidga.com: restored to Core after checking ICP filing information naming Huawei Technologies as the organizer of 安卓绿色联盟.
+# - hima.auto: restored to Core as the official HIMA/Harmony Intelligent Mobility website; this reflects Huawei ecosystem operation, not ownership of all partner automakers.
+# - goldenear.club, hongmengai.cn and shanhaitujian.com: kept only in Extended because current operator/business evidence remains insufficient.
+# - openharmonyproject.com: removed; OpenHarmony is an OpenAtom Foundation incubated/operated open-source project, not equivalent to Huawei-owned business.
+# - vrbt.mobi: removed; public filing information identifies 蜂助手 as the organizer, not Huawei.
+# Official cross-checks (2026-12-19):
+# - Huawei Cloud API docs identify domain.myhuaweicloud.com and regional endpoints such as iam.cn-north-4.myhuaweicloud.com; the parent myhuaweicloud.com suffix is sufficient for these child hosts.
+# - Huawei Support confirms HMS includes AppGallery, Cloud, Health, HMS Core, and related consumer/developer services; this validates service grouping, not ownership of every legacy candidate domain.
+# - v2fly/domain-list-community is a community routing dataset, not an official ownership registry; source inclusion is treated as a lead, not proof.
+# Method: normalize domain case, merge and deduplicate across sources; retain DOMAIN vs DOMAIN-SUFFIX semantics.
+# Business headings are maintenance categories, not per-domain official ownership claims.
+# Rule-provider format: behavior=classical, format=yaml; payload contains routing-rule strings.
+# To reuse Core for Fake-IP filtering, set fake-ip-filter-mode: rule and add
+#   - RULE-SET,Huawei_Core,real-ip
+# to dns.fake-ip-filter; then add MATCH,fake-ip as the final DNS filter rule.
+# Do NOT use this file as a plain blacklist-mode fake-ip-filter list.
+
+payload:
+  # ===== 华为游戏中心与游戏服务=====
+  - DOMAIN-SUFFIX,huaweihigame.com  # 旧版华为相关清单收录；与HiGame/GameCenter业务关联，域名主体待核验；分类：华为游戏中心与游戏服务
+  # ===== 企业帐号、身份认证与协作服务=====
+  - DOMAIN-SUFFIX,huaweioneaccess.cn  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,huaweioneaccess.com  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,idonguapi.cn  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,idonguapi.com  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,imc-oneaccess.cn  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,imcapptest.com  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,inanguapi.cn  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,inanguapi.com  # 分类：企业帐号、身份认证与协作服务
+  - DOMAIN-SUFFIX,italentclc.com  # 分类：企业帐号、身份认证与协作服务
+  # ===== 华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）=====
+  - DOMAIN-SUFFIX,26r9y.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,2gkjr.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,3ili6.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,576nt.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,59bob.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,6ts7c.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,7k2k1.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,8gcdp.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,8n82b.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,9coof.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,acgab.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,azkr2.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,buf35.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,cza84.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,fpxyo.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,hiu58.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,ivwi3.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,ka9bv.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,kfomn.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,km6g.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,km7g.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,km8g.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,km9g.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,kma1g.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,le5vb.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,livehwc3.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,lu1da.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,mle5p.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,ms2tg.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,msg5.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,ns95c.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,o7mu8.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,r8zc9.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,speedvr.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,tc3bl.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,tm2a8.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,tm7sg.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,tzygd.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,uwtmy.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,vm45e.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,vo6z2.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,x9exk.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,y43f6.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  - DOMAIN-SUFFIX,z95rr.cn  # 分类：华为云相关短域名与调度域名（上游收录，具体业务未逐项确认）
+  # ===== 华为云 CDN、静态资源与边缘加速=====
+  - DOMAIN-SUFFIX,cdnhwc1.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc1.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc10.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc10.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc2.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc2.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc3.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc3.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc4.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc4.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc5.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc5.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc6.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc6.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc7.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc7.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc8.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc8.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc9.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwc9.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcaip122.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcajk17.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcaoc115.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcatq08.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcbie120.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcbni108.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcbqs106.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcbvo20.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcbzj102.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcchh18.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwccmz121.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwccvo19.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcdkd21.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcdvg22.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcead111.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcedi10.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcedt124.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwceft18.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwceod109.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcfzp15.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcggk22.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcgnc118.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcgqa21.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcgrb01.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcgvs16.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwchcg02.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcibv122.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcick110.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcidu117.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjbj05.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjkl10.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjlg112.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjog12.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjqv17.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcjsb120.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwckbw08.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwckfd24.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwckfz116.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwckon103.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcljk104.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclkl04.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcllh11.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclnh23.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclrd102.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclsl119.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclxu105.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwclxw05.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcoem01.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcofl101.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcogx108.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcohm19.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcojn124.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwconz06.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcoph123.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcozb112.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcpcw110.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcpqh13.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcprh113.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcpsd13.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqgw115.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqir15.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqrr114.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqve117.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqvk105.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcqwg14.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcrgg07.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcrpp12.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcscc123.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcsjs09.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcsux118.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwctmz11.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwctnm107.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwctxz24.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwctyd116.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcuim119.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcupf06.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcurq03.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcurr103.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcuwd107.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcuxc121.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcvix16.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcwqz113.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcxcy07.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcxsi14.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcywp03.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcyxb02.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczba04.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczic111.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczid104.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczjt20.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczks109.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczmn114.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczoy106.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczth23.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwcztu09.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,cdnhwczxh101.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,hc-cdn.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,hc-cdn.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,huaweicloudlive.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,hwcdnsre.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,hwcdnsre.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,hwcloudlive.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,myhwcdn.cn  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,myhwcdn.com  # 分类：华为云 CDN、静态资源与边缘加速
+  - DOMAIN-SUFFIX,myhwcloudlive.com  # 分类：华为云 CDN、静态资源与边缘加速
+  # ===== 华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）=====
+  - DOMAIN-SUFFIX,myhuaweicloud.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,hc-sre.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,hiclc.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweiapaas.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweiapaas.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweiapi.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweielab.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweiita.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweiita.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweils.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweimarine.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweimarketplace.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweirtc.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweirtc.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweisafedns.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweisafedns.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweisafehub.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweishop.net  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweisre.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweisre.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,huaweistatic.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,ixiguapi.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,kmcb-cn-east-3.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,kmcb-cn-north-4.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,kmop-cn-east-3.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,kmop-cn-north-4.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,owsgo.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,pagescube.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,pagescube.com  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,router-hwtest.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,router-test.cn  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  - DOMAIN-SUFFIX,smartcom.cc  # 分类：华为云全球区域与站点域名（仅保留根域；区域子域由根后缀覆盖，不重复列出）
+  # ===== 华为云平台、企业服务与云原生产品=====
+  - DOMAIN-SUFFIX,aadcloud.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,aadcloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,abhouses.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,aicccloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,ami-alliance.org.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,apifabric.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,apifabric.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,apifabric.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,attendees.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,attendees.link  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,b2bgo.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,bescloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,besclouds.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,chaspark.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,cloudnet-ecloud.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,cloudnetb2b.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,dcia.org.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,eduapaashwc.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,ewindcloud.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,functiongraph.run  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-dns.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-dns.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-dns.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-dns.org  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-idme.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-idme.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-koophone.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-koophone.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-smn.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-smn.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud-smn.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloud.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudapis.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudapis.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudsite.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudsite.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudwaf.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweicloudwaf.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweiyun.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,huaweiyun.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwad.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwastro.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwastro.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwccpc.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwccpc.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds-dns.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds-dns.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds-dns.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.mobi  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.net.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.org  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwclouds.org.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwcloudsite.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwcloudsite.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwcloudtest.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwcloudvis.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwcloudvis.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hweventgrid.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hweventgrid.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwgis.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwgis.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwht.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwht.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwitsm.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwlchain.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwmap.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwocloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwpan.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwtelcloud.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,hwtrip.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-custom.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-custom.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-koodrive.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-koodrive.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-obs.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud-obs.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhuaweicloud.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhwclouds.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhwclouds.com  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhwclouds.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,myhwclouds.net  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,powerapp.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,powerapp.com.cn  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,saasops.tech  # 分类：华为云平台、企业服务与云原生产品
+  - DOMAIN-SUFFIX,teleows.com  # 分类：华为云平台、企业服务与云原生产品
+  # ===== 昇腾、鲲鹏、芯片、AI与开发工具=====
+  - DOMAIN-SUFFIX,bisheng.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,bishengcompiler.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,devui.design  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec.com.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec3.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec4.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec5.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneec7.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,gneeccloud.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hiascend.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hiascend.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hiascend.net  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hikunpeng.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hikunpeng.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hikunpeng.com.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hikunpeng.net  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hisilicon.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,hisilicon.com.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,huaweiacad.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,huaweiief.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,huaweiief.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,mindspore.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,modelarts-infer.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,modelarts-infer.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,modelarts-maas.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,modelarts-maas.com  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  - DOMAIN-SUFFIX,openarkcompiler.cn  # 分类：昇腾、鲲鹏、芯片、AI与开发工具
+  # ===== 华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）=====
+  - DOMAIN-SUFFIX,goldenear.club  # 华为音频技术/服务关联线索；当前注册主体与业务用途未独立核实，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,hongmengai.cn  # 名称与鸿蒙/AI相关；未找到足以确认华为官方运营的证据，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,shanhaitujian.com  # 曾被社区Huawei规则库收录；具体产品、运营主体及当前用途未独立核实，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,hms-core.com  # 名称与HMS相关；未找到足以确认华为官方运营的独立证据，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,hmscore.com  # 名称与HMS相关；未找到足以确认华为官方运营的独立证据，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,pmallstore.com  # 旧规则库收录；未找到足以确认华为商城官方运营的独立证据，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,huawei-consumer.com  # 名称与华为消费者业务相关；当前域名主体/官方用途未独立核实，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,vmall-hw.com  # 旧规则库收录；未找到足以确认华为商城官方运营的独立证据，保留观察；分类：华为生态关联及历史候选域名（证据不足；仅作扩展观察，不代表华为自有）
+  - DOMAIN-SUFFIX,huaweidevice.com  # 名称含Huawei Device，但本轮未找到足以独立核实华为官方运营的证据；由Core降级至Extended观察

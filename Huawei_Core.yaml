@@ -1,0 +1,104 @@
+# Huawei Core - Mihomo classical rule provider
+# Final audit pass (2026-12-19):
+# - Demoted huaweidevice.com from Core to Extended: this pass did not find sufficient independent official evidence tying this root domain to a Huawei-operated service.
+# - Removed hi.com and hicar.com: registration/DNS evidence points to unrelated third parties.
+# - Removed huaweimusic.com and huaweivideo.com: available registration/site evidence does not support Huawei ownership; huaweivideo.com is a separate recently registered site with security warnings.
+# - Demoted hms-core.com, hmscore.com, huawei-consumer.com, pmallstore.com and vmall-hw.com to Extended pending independent ownership/service verification; removed appgallery.cloud completely.
+# - Added Petal Search/Mail/Maps regional domains and DBank regional domains listed in the HarmonyOS 6.0 security-domain inventory; treat that inventory as corroborating coverage, not a domain-registration record.
+# - Added gopetal.com and agconnect.link as Huawei Petal Search/AppGallery Connect service domains.
+# - Promoted agchosting.link, agcstorage.link, szsharelink.com and powerapp.io to Core because Huawei's HarmonyOS 6.0 security whitepaper explicitly lists them as service domains.
+# - Removed appgallery.com and appgallery.cloud completely: Huawei identifies appgallery.huawei.com as its AppGallery domain; no reliable evidence supports either independent root.
+# - Rechecked rule syntax, duplicate roots, cross-file duplicates and suffix-parent redundancy.
+# Expanded source audit (2026-12-19; additions are not assumed independent):
+# Audited Git blob snapshots:
+# - ACL4SSR HuaWei.yaml: 9b37bea3e3cbec2a9f48629225a77e874cf06101
+# - Repcz Huawei README: f23c9909c9327ba49b3d72e605455ad3a05cfa42
+# - KeleeOne Huawei.lsr: fc66ae47eedb1b253510468bf573d8ecf1e7e55c
+# - Ayanamikizuna Huawei_OCD.txt: d346695c5f618b88da0e9ffd0b2bc8dabe327134
+# - HaGeZi native.huawei.txt: a7383369f123aaefbed5bff1604d28b891c7ef11
+# - makusujp Huawei-AGH.txt: 5c2fb7e1936bdf95ce52b05942e498c1e6824f13
+# - deep-bhatt huawei-block-host.txt: f7cbe968fc7a6aab7ff7e60bb4afd790d862b0a3
+# - ACL4SSR/ACL4SSR Clash/Providers/Ruleset/HuaWei.yaml (10 roots; overlaps existing set)
+# - Repcz/EgernRules Rules/Huawei/README.md (states upstream inputs ACL4SSR + LM-Firefly; derivative, not independent)
+# - mihoyo-typ/KeleeOne Rule/Huawei.lsr (160 roots; compared; no confirmed new root after normalization)
+# - Ayanamikizuna/L1l1th rule/Huawei/Huawei_OCD.txt (160 roots; derivative/overlapping list)
+# - v2fly/domain-list-community data/huawei, data/huawei-dev, data/huaweicloud (audited; overlaps prior geosite-derived inputs)
+# - HaGeZi dns-blocklists adblock/native.huawei.txt and wildcard/native.huawei.txt (147 tracker endpoints; mostly covered by existing parent suffixes)
+# - makusujp/DNSList_Blocking Huawei-AGH.txt (2022 legacy endpoints; audited for uncovered candidates)
+# - deep-bhatt/huawei-block-list huawei-block-host.txt (legacy endpoints; audited)
+# Second-pass optimization (2026-12-19):
+# - Removed redundant exact-host rules (including configserver/metrics1/terms under dbankcloud.cn) because the parent suffix already matches them.
+# - Removed emui.dbankcloud.cn and hispace.dbankcloud.com because parent suffixes dbankcloud.cn/.com already match them.
+# - Kept lower-confidence ecosystem/legacy candidates in Extended; promoted only independently supported Huawei-operated services into Core.
+# - Removed regional *.myhuaweicloud.com child suffix entries from Extended because myhuaweicloud.com already covers them.
+# Exclusions after review:
+# - hihonor.com / hihonorcloud.com / hihonorcdn.com: Honor is a separately operated brand after divestment; not treated as Huawei-owned.
+# - hinative.com: unrelated Lang-8 language-learning service; false positive in one legacy list.
+# - edgekey.net, useinsider.com, web.app, avcdn.net, acvdn.net and 50union.com endpoints: third-party infrastructure/services, not Huawei-owned roots.
+# - HaGeZi tracker endpoints under dbankcloud/hicloud/dbankedge/huawei/huaweicloud are already matched by parent suffix rules; no need to duplicate each host.
+# - huaweihigame.com: retained only in Extended as a legacy-list candidate; GameCenter is a Huawei service, but this exact domain ownership/use remains unconfirmed.
+# - androidga.com: restored to Core after checking ICP filing information naming Huawei Technologies as the organizer of 安卓绿色联盟.
+# - hima.auto: restored to Core as the official HIMA/Harmony Intelligent Mobility website; this reflects Huawei ecosystem operation, not ownership of all partner automakers.
+# - goldenear.club, hongmengai.cn and shanhaitujian.com: kept only in Extended because current operator/business evidence remains insufficient.
+# - openharmonyproject.com: removed; OpenHarmony is an OpenAtom Foundation incubated/operated open-source project, not equivalent to Huawei-owned business.
+# - vrbt.mobi: removed; public filing information identifies 蜂助手 as the organizer, not Huawei.
+# Official cross-checks (2026-12-19):
+# - Huawei Cloud API docs identify domain.myhuaweicloud.com and regional endpoints such as iam.cn-north-4.myhuaweicloud.com; the parent myhuaweicloud.com suffix is sufficient for these child hosts.
+# - Huawei Support confirms HMS includes AppGallery, Cloud, Health, HMS Core, and related consumer/developer services; this validates service grouping, not ownership of every legacy candidate domain.
+# - v2fly/domain-list-community is a community routing dataset, not an official ownership registry; source inclusion is treated as a lead, not proof.
+# Method: normalize domain case, merge and deduplicate across sources; retain DOMAIN vs DOMAIN-SUFFIX semantics.
+# Business headings are maintenance categories, not per-domain official ownership claims.
+# Rule-provider format: behavior=classical, format=yaml; payload contains routing-rule strings.
+# To reuse Core for Fake-IP filtering, set fake-ip-filter-mode: rule and add
+#   - RULE-SET,Huawei_Core,real-ip
+# to dns.fake-ip-filter; then add MATCH,fake-ip as the final DNS filter rule.
+# Do NOT use this file as a plain blacklist-mode fake-ip-filter list.
+
+payload:
+  # ===== 华为帐号、HMS与消费者终端服务=====
+  - DOMAIN-SUFFIX,dbank.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcdn.cn  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcdn.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcloud.asia  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcloud.cn  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcloud.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcloud.ru  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcdn.ru  # 华为终端云/DBank CDN（HarmonyOS安全技术白皮书列示）；分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankcloud.eu  # 华为终端云/DBank Cloud（HarmonyOS安全技术白皮书列示）；分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankedge.asia  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankedge.cn  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,dbankedge.net  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,hicloud.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,huawei.cn  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,huawei.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,huawei.com.cn  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,petalmail.com  # 分类：华为帐号、HMS与消费者终端服务
+  - DOMAIN-SUFFIX,petalmaps.com  # 分类：华为帐号、HMS与消费者终端服务
+  # ===== Petal花瓣服务（邮箱、地图、搜索）=====
+  - DOMAIN-SUFFIX,gopetal.com  # Petal Search官方服务域名；分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.asia  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.com.au  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.com.cn  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.eu  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.lat  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmail.ru  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmaps.com.ru  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalmaps.ru  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalsearch.cn  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalsearch.com  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalsearch.com.cn  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  - DOMAIN-SUFFIX,petalsearch.ru  # 分类：Petal花瓣服务（邮箱、地图、搜索）
+  # ===== 应用市场与华为商城=====
+  - DOMAIN-SUFFIX,androidga.com  # 安卓绿色联盟（备案主体为华为技术有限公司）；分类：应用市场与华为商城
+  - DOMAIN-SUFFIX,agconnect.link  # AppGallery Connect开发者服务域名；分类：应用市场与华为商城
+  - DOMAIN-SUFFIX,vmall.com  # 分类：应用市场与华为商城
+  - DOMAIN-SUFFIX,vmallres.com  # 分类：应用市场与华为商城
+  # ===== 影音、内容与生活服务=====
+  # ===== 鸿蒙与操作系统生态=====
+  - DOMAIN-SUFFIX,hima.auto  # 鸿蒙智行官方网站；合作生态服务，不据此推定合作车企均属华为；分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,harmonyos.com  # 分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,harmonyos.com.cn  # 分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,agchosting.link  # 华为HarmonyOS 6.0安全技术白皮书第72页列出的服务域名；分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,agcstorage.link  # 华为HarmonyOS 6.0安全技术白皮书第72页列出的服务域名；分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,szsharelink.com  # 华为HarmonyOS 6.0安全技术白皮书第72页列出的服务域名；分类：鸿蒙与操作系统生态
+  - DOMAIN-SUFFIX,powerapp.io  # 华为HarmonyOS 6.0安全技术白皮书第72页列出的服务域名；分类：鸿蒙与操作系统生态
