@@ -55,6 +55,8 @@ payload:
   - DOMAIN-SUFFIX,podcastguestfinder.sbs
 #av01.media
   - DOMAIN,customers.iw01.xyz
+#getav.co
+  - DOMAIN,static.worldstatic.com  
 
 #开源轻页内视频源
 #蘑菇视频
