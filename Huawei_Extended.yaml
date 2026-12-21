@@ -1,4 +1,5 @@
 # Huawei Extended - Mihomo classical rule provider
+# Daily check (2026-12-21): upstream blob hashes unchanged since 2026-12-19 audit; no new candidates. (pipeline test PR)
 # Final audit pass (2026-12-19):
 # - Added huaweidevice.com to the low-confidence Extended watchlist (demoted from Core); do not treat the name alone as proof of Huawei ownership.
 # - Cross-checked the 2026-12-18 MetaCubeX meta-rules-dat Huawei geosite snapshot (347-line classical list); community classification is a discovery lead, not proof of domain ownership.
