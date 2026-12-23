@@ -267,8 +267,6 @@ payload:
   - DOMAIN-SUFFIX,mfpt8g.com
 #糯米短剧
   - DOMAIN-SUFFIX,cg22d.com
-#荔枝短剧 
-  - DOMAIN,videos.xncfcdnserver.com
 #喵咪
   - DOMAIN-REGEX,^cf-worker-r[0-9]+\.mtzionhub\.com$
 #好色tv
