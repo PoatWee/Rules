@@ -259,8 +259,6 @@ payload:
 #hanime1
   - DOMAIN-SUFFIX,hanime1.me
   - DOMAIN,vdownload.hembed.com
-#黄豆
-  - DOMAIN-REGEX,^d[a-z0-9]{13}\.cloudfront\.net$
 #xvideo 
   - DOMAIN-REGEX,^hls-[a-z0-9]{5}\.xvideos-cdn\.com$
 #one一个
