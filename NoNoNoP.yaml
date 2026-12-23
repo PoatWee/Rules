@@ -16,7 +16,9 @@ payload:
 #二刺螈 Emby 
   - DOMAIN,ct.cdn.bgp.yt
 #黑色星期五
-  - DOMAIN-SUFFIX,ibukifuko.tech  
+  - DOMAIN-SUFFIX,ibukifuko.tech
+#CCPlay Emby
+  - DOMAIN,play.ccisp.eu.org   
 
 
 #Supjav
