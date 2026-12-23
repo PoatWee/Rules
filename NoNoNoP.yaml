@@ -26,7 +26,8 @@ payload:
   - DOMAIN-SUFFIX,dramiyos-cdn.com
   - DOMAIN-SUFFIX,tiktokcdn.com
   - DOMAIN-REGEX,[0-9]+etave[0-9]+jhrq\.shop
-
+  - DOMAIN-SUFFIX,brandexpression.cyou
+  - DOMAIN-SUFFIX,futureofaerospace.space
   
 #以下为小果视频app
 #帝果
