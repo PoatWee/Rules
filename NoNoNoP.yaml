@@ -4,7 +4,6 @@
 # UPDATED: 2026-11-14 
 payload:
 #茶百道 Emby
-  - DOMAIN-SUFFIX,chapanda.site
   - DOMAIN-SUFFIX,chapanda.sbs
 #OK Emby  
   - DOMAIN-SUFFIX,okemby.org
