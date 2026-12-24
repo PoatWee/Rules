@@ -18,7 +18,9 @@ payload:
 #黑色星期五
   - DOMAIN-SUFFIX,ibukifuko.tech
 #CCPlay Emby
-  - DOMAIN,play.ccisp.eu.org   
+  - DOMAIN,play.ccisp.eu.org
+#NON Emby
+  - DOMAIN-SUFFIX,emby.nonx.eu.cc 
 
 
 #Supjav
