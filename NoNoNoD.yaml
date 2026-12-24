@@ -3,36 +3,39 @@
 # REPO: 
 # UPDATED: 2026-11-14
 payload:
-#影桥emby
+#影桥Emby
   - DOMAIN-KEYWORD,riroro
   - DOMAIN-SUFFIX,riroro.com
   #- DOMAIN,yp.riroro.com
-#9527emby
-  - DOMAIN,emby.9ll.kdns.fr
-#周三晚emby
+#9527 Emby
+  #- DOMAIN,emby.9ll.kdns.fr
+#周三晚 Emby
   #- DOMAIN,oss.thxnk.cc
   - DOMAIN-SUFFIX,thxnk.cc
-#略略略emby
+#略略略 Emby
   - DOMAIN-SUFFIX,5671234.xyz
-#予初emby
+#予初 Emby
   #- DOMAIN-SUFFIX,yusen.cyou
   #- DOMAIN-SUFFIX,yusen6.ccwu.cc
   #- DOMAIN-SUFFIX,yusen.us.ci
   #- DOMAIN-SUFFIX,yusen.cc.cd
-#ETF公益emby
+#ETF公益 Emby
   - DOMAIN,goemby.entertang.work
   - DOMAIN,goemby.etflix.lol
   - DOMAIN,embygogo.entertang.work
-#Paul公益emby
+#Paul公益 Emby
   - DOMAIN,alisttest.imetyou.top
-#Nya Media公益emby
+#Nya Media公益 Emby
   - DOMAIN,emby.bangumi.ca
-#略略略emby
+#略略略Emby
   - DOMAIN-SUFFIX,cloudflarestorage.com 
-#MyGoemby
+#MyGo Emby
   - DOMAIN,mygo.agagag.eu.org
-  - DOMAIN,mygo2.agagag.eu.org 
-
+  - DOMAIN,mygo2.agagag.eu.org
+#NON Emby
+  - DOMAIN-SUFFIX,hk.nonx.eu.cc
+  - DOMAIN-SUFFIX,hk6.nonx.eu.cc
+  - DOMAIN-SUFFIX,la6.nonx.eu.cc
 
 #微信光影群李贝贝分享飞牛
   - DOMAIN,vid.dbokutv.com
