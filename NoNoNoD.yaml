@@ -31,9 +31,7 @@ payload:
   - DOMAIN-SUFFIX,cloudflarestorage.com 
 #MyGoemby
   - DOMAIN,mygo.agagag.eu.org
-  - DOMAIN,mygo2.agagag.eu.org
-#茶百道 Emby
-  - DOMAIN-SUFFIX,chapanda.site  
+  - DOMAIN,mygo2.agagag.eu.org 
 
 
 #微信光影群李贝贝分享飞牛
