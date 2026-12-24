@@ -20,7 +20,7 @@ payload:
 #CCPlay Emby
   - DOMAIN,play.ccisp.eu.org
 #NON Emby
-  - DOMAIN-SUFFIX,emby.nonx.eu.cc 
+  - DOMAIN-SUFFIX,nonx.eu.cc 
 
 
 #Supjav
