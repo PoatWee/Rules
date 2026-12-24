@@ -33,9 +33,9 @@ payload:
   - DOMAIN,mygo.agagag.eu.org
   - DOMAIN,mygo2.agagag.eu.org
 #NON Emby
-  - DOMAIN-SUFFIX,hk.nonx.eu.cc
-  - DOMAIN-SUFFIX,hk6.nonx.eu.cc
-  - DOMAIN-SUFFIX,la6.nonx.eu.cc
+  #- DOMAIN-SUFFIX,hk.nonx.eu.cc
+  #- DOMAIN-SUFFIX,hk6.nonx.eu.cc
+  #- DOMAIN-SUFFIX,la6.nonx.eu.cc
 
 #微信光影群李贝贝分享飞牛
   - DOMAIN,vid.dbokutv.com
