@@ -36,6 +36,7 @@ payload:
   - DOMAIN-SUFFIX,dsd.com.se
 #黄果视频
   - DOMAIN-SUFFIX,huangguo.video
+  - DOMAIN-SUFFIX,bwproxy.cc
 #黄果AI
   - DOMAIN-SUFFIX,ediayikma.cc
   - DOMAIN-SUFFIX,huangguoai.com
