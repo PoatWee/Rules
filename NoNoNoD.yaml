@@ -203,7 +203,6 @@ payload:
 #无尽资源
   - DOMAIN-SUFFIX,wsyzyts.vip 
 
-
 #HGhubx内资源
 #TV-如意资源
   - DOMAIN-KEYWORD,cdn.ryplay
@@ -266,6 +265,7 @@ payload:
   - DOMAIN-REGEX,^hls-[a-z0-9]{5}\.xvideos-cdn\.com$
 #one一个
   - DOMAIN-SUFFIX,mfpt8g.com
+  - DOMAIN-REGEX,gdliren[0-9]+\.com
 #糯米短剧
   - DOMAIN-SUFFIX,cg22d.com
 #喵咪
@@ -292,6 +292,20 @@ payload:
   - DOMAIN-REGEX,edge[0-9]+-lax\.live\.mmcdn\.com
 #妻社
   - DOMAIN-REGEX,imgtp[0-9]+\.qsimg\.lol
+#中文大全
+  - DOMAIN-REGEX,ybxzk[0-9]+o[0-9]+\.top
+#missjav LTX资源库
+  - DOMAIN-SUFFIX,hls.missjav.one
+#javezu  
+  - DOMAIN-REGEX,storage[0-9]*\.javozu\.com
+#69片库
+  - DOMAIN-SUFFIX,jcr9r001.top
+#荔枝短剧 
+  - DOMAIN-SUFFIX,xncfcdnserver.com
+#图文  
+  - DOMAIN-REGEX,[0-9]+ts\.ihlbjy\.com
+  
+  
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
