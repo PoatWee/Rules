@@ -24,7 +24,6 @@ payload:
 #Nya Media公益 Emby
   - DOMAIN,emby.bangumi.ca
 
-
 #Supjav
   - DOMAIN-SUFFIX,acek-cdn.com
   - DOMAIN-SUFFIX,dramiyos-cdn.com
