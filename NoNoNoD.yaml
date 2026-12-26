@@ -120,6 +120,8 @@ payload:
   - DOMAIN-REGEX,bfp[0-9]+\.com
   - DOMAIN-REGEX,bfeng[0-9]+\.com
   - DOMAIN-REGEX,baofeng[0-9]+\.com
+  - DOMAIN-REGEX,bbffsl[0-9]+\.com
+  - DOMAIN-REGEX,v[0-9]+\.[0-9]+bbffvip\.com
   #- DOMAIN-SUFFIX,bfllvip.com #XPTV有本条规则
 #外博影视
   #- IP-CIDR,142.248.98.89/32,no-resolve
