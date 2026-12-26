@@ -21,6 +21,8 @@ payload:
   - DOMAIN,play.ccisp.eu.org
 #NON Emby
   - DOMAIN-SUFFIX,nonx.eu.cc 
+#Nya Media公益 Emby
+  - DOMAIN,emby.bangumi.ca
 
 
 #Supjav
