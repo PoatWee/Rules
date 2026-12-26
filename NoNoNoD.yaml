@@ -25,8 +25,6 @@ payload:
   - DOMAIN,embygogo.entertang.work
 #Paul公益 Emby
   - DOMAIN,alisttest.imetyou.top
-#Nya Media公益 Emby
-  - DOMAIN,emby.bangumi.ca
 #略略略Emby
   - DOMAIN-SUFFIX,cloudflarestorage.com 
 #MyGo Emby
