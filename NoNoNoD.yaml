@@ -300,8 +300,15 @@ payload:
   - DOMAIN-SUFFIX,xncfcdnserver.com
 #图文  
   - DOMAIN-REGEX,[0-9]+ts\.ihlbjy\.com
-  
-  
+#youporn
+  - DOMAIN-SUFFIX,ypncdn.com
+#blitv
+   - DOMAIN-SUFFIX,hzzhxcy.com
+#麻豆舍
+  - DOMAIN-SUFFIX,madou.club
+#女优库
+  - DOMAIN-SUFFIX,hersav.me
+  - DOMAIN-REGEX,^v6\.slv[0-9]+\.com$
 
 #各类PY 
 #清宵视频、91网暴黑料、采集聚合-搜AV
